@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import styles from "@/css_modules/pages_css_modules/ActorsByMovieIDPage.module.css";
 import poster from "@/css_modules/components_css_modules/PosterPreview.module.css";
 import { fetchMovieWithCredits, sortCastByOrder, tmdbImageUrl } from "@/services/tmdb.service";
@@ -8,7 +9,7 @@ type PageProps = { params: Promise<{ id: string }> };
 export default async function ActorsByFilmIDPage({ params }: PageProps) {
     const { id } = await params;
     try {
-        const movie = await fetchMovieWithCredits(id, { fresh: true }); // аналог вашого cache: "no-store"
+        const movie = await fetchMovieWithCredits(id, { fresh: true }); // аналог cache: "no-store"
 
         const cast = sortCastByOrder(movie.credits?.cast ?? []);
 
@@ -27,13 +28,16 @@ export default async function ActorsByFilmIDPage({ params }: PageProps) {
                             <li key={actor.id} className={styles.posterItem}>
                                 <div className={styles.card}>
                                     {actor.profile_path ? (
-                                        <img
-                                            src={tmdbImageUrl(actor.profile_path, "w342")}
-                                            alt={`${actor.name} — portrait`}
-                                            className={`${poster.poster} ${styles.actorPhoto}`}
-                                            loading="lazy"
-                                            decoding="async"
-                                        />
+                                        <div style={{ position: "relative", width: "200px", height: "300px" }}>
+                                            <Image
+                                                src={tmdbImageUrl(actor.profile_path, "w342")}
+                                                alt={`${actor.name} — portrait`}
+                                                fill
+                                                sizes="200px"
+                                                className={`${poster.poster} ${styles.actorPhoto}`}
+                                                priority={false}
+                                            />
+                                        </div>
                                     ) : (
                                         <div
                                             className={poster.fallback}

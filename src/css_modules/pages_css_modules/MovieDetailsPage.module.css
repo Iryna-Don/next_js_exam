@@ -57,7 +57,10 @@
     scroll-snap-type: x mandatory;
 }
 
-.carousel::-webkit-scrollbar { height: 8px; }
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
 .carousel::-webkit-scrollbar-thumb {
     background-color: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
@@ -96,6 +99,27 @@
 
 /* адаптив  */
 @media (max-width: 980px) {
-    .headerSection { flex-wrap: wrap; }
-    .posterBlock { flex: 0 0 100%; min-width: 0; }
+    .headerSection {
+        flex-wrap: wrap;
+    }
+
+    .posterBlock {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+}
+
+.imageWrapper {
+    flex: 0 0 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    position: relative;
+}
+
+.image {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
 }

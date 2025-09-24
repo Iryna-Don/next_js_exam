@@ -5,6 +5,7 @@ import {IMovieVideos} from "@/models/movies/IMovieVideos";
 import styles from "@/css_modules/pages_css_modules/MovieDetailsPage.module.css";
 import PosterPreview from "@/components/PosterPreview";
 import MovieInfo from "@/components/MovieInfo";
+import Image from "next/image";
 
 type MovieDetailsPageProps = {
     params: Promise<{ id: string }>;
@@ -35,7 +36,7 @@ export default async function MovieDetailsPage({params}: MovieDetailsPageProps) 
                     : undefined,
             }}
         >
-            {/* Header: постер + мувіІнфо */}
+            {/* Header: постер + MovieInfo */}
             <div className={styles.headerSection}>
                 <div className={styles.posterBlock}>
                     <PosterPreview
@@ -85,13 +86,18 @@ export default async function MovieDetailsPage({params}: MovieDetailsPageProps) 
                         <h2>Images</h2>
                         <div className={styles.carousel}>
                             {uniqueBackdrops.map((img, idx) => (
-                                <img
+                                <div
                                     key={`${img.file_path}-${idx}`}
-                                    src={`https://image.tmdb.org/t/p/w500${img.file_path}`}
-                                    alt="Backdrop"
-                                    className={styles.image}
-                                    loading="lazy"
-                                />
+                                    className={styles.imageWrapper}
+                                >
+                                    <Image
+                                        src={`https://image.tmdb.org/t/p/w500${img.file_path}`}
+                                        alt={`Backdrop ${idx + 1}`}
+                                        width={300}
+                                        height={170}
+                                        className={styles.image}
+                                    />
+                                </div>
                             ))}
                         </div>
                     </div>
