@@ -16,6 +16,29 @@
 .title {
     font-size: 2.5rem;
     margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+
+    color: transparent;
+    background: linear-gradient(
+            45deg,
+            #6366f1,
+            #9333ea,
+            #ec4899,
+            #ffffff,   /* добавили белый */
+            #0a1a3f
+    );
+    background-size: 500%; /* увеличил размер для плавности */
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: titleGradient 10s linear infinite;
+}
+
+@keyframes titleGradient {
+    0%   { background-position: 0 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
 }
 
 .overview {
@@ -115,15 +138,14 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-
-    padding: 4px 12px;
-    border-radius: 8px; /* как у бейджа */
-    font-size: 14px;
-    background: #666;
-    color: #fff;
+    padding: 6px 12px;
+    border-radius: 12px;
     border: none;
+    width: 200px;
+    font-size: 13px;
+    background: #0a1a3f;
+    color: #fff;
     cursor: pointer;
-
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     position: relative;
@@ -143,5 +165,5 @@
     display: flex;
     justify-content: start;
     align-items: end;
-    gap: 1.2rem;
+    gap: 1rem;
 }

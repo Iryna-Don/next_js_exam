@@ -78,9 +78,9 @@ export default function StarRating({
 
                         const GOLD = '#f5a623';
                         const GRAY = '#ccc';
-                        const fill = isFilled ? (hasUserRated ? brandColor : GOLD) : GRAY;
-                        const stroke = hasUserRated ? brandColor : 'transparent';
-                        const filter = hasUserRated && isFilled ? 'drop-shadow(0 0 4px rgba(99,102,241,0.55))' : 'none';
+                        const fill = isFilled ? (hasUserRated ? GOLD : brandColor) : GRAY;
+                        const stroke = hasUserRated ? GOLD : brandColor;
+                        const filter = isFilled ? 'drop-shadow(0 0 4px rgba(245,166,35,0.55))' : 'none';
 
                         return (
                             <button
