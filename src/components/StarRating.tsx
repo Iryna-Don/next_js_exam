@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useEffect, useState, useTransition, useMemo } from 'react';
-import { rateMovieAction } from '@/server_actions/rateMovie';
+import React, {useEffect, useState, useTransition, useMemo} from 'react';
+import {rateMovieAction} from '@/server_actions/rateMovie';
 
 type StarRatingProps = {
     movieId: number;
     tmdbRating: number;              // середній рейтинг TMDb
-    userRating: number | null;       // локальна (кука післе кліку)
+    userRating: number | null;       // локальна (кука після кліку)
     existingAccountRating: number | null; // рейтинг з TMDb account_states
     brandColor?: string;             // колір зірок, коли оцінено
 };
@@ -32,7 +32,7 @@ export default function StarRating({
     const sendRating = (value: number) => {
         setError(null);
         startTransition(async () => {
-            const res = await rateMovieAction({ movieId, rating: value });
+            const res = await rateMovieAction({movieId, rating: value});
             if (!res.success) {
                 setError(res.error || 'Movie rating error');
                 return;
@@ -52,12 +52,12 @@ export default function StarRating({
     // якщо є оцінка, то вмикається брендовий колір
     const hasUserRated = (rating ?? existingAccountRating) != null;
 
-    const stars = useMemo(() => Array.from({ length: MAX_STARS }, (_, i) => i + 1), []);
+    const stars = useMemo(() => Array.from({length: MAX_STARS}, (_, i) => i + 1), []);
 
     return (
-        <div style={{ userSelect: 'none' }}>
-            <div style={{ marginTop: 4, marginBottom: 6 }}>
-                <p style={{ margin: 0 }}>
+        <div style={{userSelect: 'none'}}>
+            <div style={{marginTop: 4, marginBottom: 6}}>
+                <p style={{margin: 0}}>
                     <strong>Average rating:</strong> {tmdbRating} / {MAX_STARS}
                 </p>
             </div>
@@ -72,7 +72,7 @@ export default function StarRating({
                     flexWrap: 'wrap'
                 }}
             >
-                <div style={{ display: 'inline-flex' }}>
+                <div style={{display: 'inline-flex'}}>
                     {stars.map((starValue) => {
                         const isFilled = starValue <= starsToDisplay;
 
@@ -110,7 +110,7 @@ export default function StarRating({
                                     viewBox="0 0 24 24"
                                     aria-hidden="true"
                                     focusable="false"
-                                    style={{ display: 'block', transition: 'opacity 0.2s', filter }}
+                                    style={{display: 'block', transition: 'opacity 0.2s', filter}}
                                 >
                                     <path
                                         d="M12 2l2.9 6.26 6.9.6-5.23 4.54 1.63 6.78L12 16.9 5.8 20.18 7.43 13.4 2.2 8.86l6.9-.6L12 2z"
@@ -146,8 +146,8 @@ export default function StarRating({
                 )}
             </div>
 
-            {isPending && <div style={{ marginTop: 4 }}>Saving...</div>}
-            {error && <div style={{ color: 'red', marginTop: 4 }}>{error}</div>}
+            {isPending && <div style={{marginTop: 4}}>Saving...</div>}
+            {error && <div style={{color: 'red', marginTop: 4}}>{error}</div>}
         </div>
     );
 }
