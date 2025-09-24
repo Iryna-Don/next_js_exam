@@ -1,0 +1,11 @@
+.pageWrapper {
+    padding: 20px;
+}
+
+.moviesGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+    grid-column-gap: 1rem;
+    grid-row-gap: 2rem;
+}

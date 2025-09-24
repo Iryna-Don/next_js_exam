@@ -1,0 +1,95 @@
+.pageWrapper {
+    padding: 70px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: lightslategrey;
+}
+
+.moviesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+    justify-items: center;
+    align-items: start;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.backLink {
+    color: #3b82f6;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-size: 1.3rem;
+}
+
+.backLink:hover {
+    color: gold;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.posterItem {
+    width: 100%;
+    max-width: 250px;
+}
+
+.caption {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.name {
+    font-weight: 600;
+    color: black;
+    font-size: 1.4rem;
+}
+
+.role {
+    font-size: 1.3rem;
+    color: #777;
+}
+
+@media (max-width: 640px) {
+    .pageWrapper {
+        padding: 24px 16px;
+    }
+
+    .moviesGrid {
+        gap: 16px;
+    }
+
+    .posterItem {
+        max-width: 220px;
+    }
+}
+
+.card {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.actorPhoto {
+    border-radius: 8px;
+}

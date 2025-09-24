@@ -1,0 +1,147 @@
+.detailsBlock {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.overview {
+    margin-top: 3px;
+    line-height: 1.4;
+    font-size: 1.125rem;
+}
+
+/* лінки внутрі MovieInfo */
+.detailsBlock a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.15s ease;
+    will-change: transform;
+    font-size: 1.2rem;
+}
+.detailsBlock a:hover {
+    transform: translateY(-1px) scale(1.02);
+    color: gold;
+}
+
+/* контейнер для жанрів */
+.genresWrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 5px 0;
+}
+
+.companiesGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.companyLogo {
+    max-height: 60px;
+    max-width: 120px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.company {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actorsButton {
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #0a1a3f;
+}
+
+.actorsButton::before {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 110%;
+    height: 120%;
+    transform: translate(-50%, -50%);
+    border-radius: inherit;
+    background: linear-gradient(45deg, #6366f1, #9333ea, #ec4899, #0a1a3f);
+    background-size: 500%;
+    filter: blur(8px);
+    z-index: -1;
+    animation: steam 20s linear infinite;
+}
+
+@keyframes steam {
+    0%   { background-position: 0 0; }
+    50%  { background-position: 500% 0; }
+    100% { background-position: 0 0; }
+}
+
+.detailsBlock p {
+    display: inline-block;
+    transition: color 0.25s ease, transform 0.25s ease;
+    transform-origin: left center;
+}
+.detailsBlock p:hover {
+    transform: scale(1.3);
+}
+
+@media (max-width: 980px) {
+    .detailsBlock { flex: 1 1 100%; }
+}
+
+.clearRatingButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 4px 12px;
+    border-radius: 8px; /* как у бейджа */
+    font-size: 14px;
+    background: #666;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    position: relative;
+}
+
+.clearRatingButton:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 16px #6366f1;
+    opacity: 0.95;
+}
+
+.clearRatingButton:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.starBlock{
+    display: flex;
+    justify-content: start;
+    align-items: end;
+    gap: 1.2rem;
+}

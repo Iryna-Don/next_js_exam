@@ -1,0 +1,17 @@
+.poster {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.fallback {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: #ccc;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}

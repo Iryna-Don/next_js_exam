@@ -1,0 +1,6 @@
+export interface TmdbMovieAccountStates {
+    id: number;
+    favorite: boolean;
+    watchlist: boolean;
+    rated: { value: number } | false;
+}

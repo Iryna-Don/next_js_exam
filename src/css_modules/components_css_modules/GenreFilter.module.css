@@ -1,0 +1,8 @@
+.genreButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 24px;
+}

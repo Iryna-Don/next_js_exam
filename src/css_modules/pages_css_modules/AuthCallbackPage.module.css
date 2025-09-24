@@ -1,0 +1,57 @@
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: white;
+}
+
+.multiSpinner {
+    width: 120px;
+    height: 120px;
+    position: relative;
+}
+
+.multiSpinner div {
+    position: absolute;
+    border-radius: 50%;
+    border: 6px solid transparent;
+    animation: spin 1.5s linear infinite;
+}
+
+.multiSpinner .square1 {
+    width: 120px;
+    height: 120px;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-image: linear-gradient(45deg, #9333ea, #ec4899) 1;
+    animation-duration: 3s;
+}
+
+.multiSpinner .square2 {
+    width: 90px;
+    height: 90px;
+    top: 15px;
+    left: 15px;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    border-image: linear-gradient(45deg, #3b82f6, #2563eb) 1;
+    animation-duration: 2s;
+    animation-direction: reverse;
+}
+
+.multiSpinner .square3 {
+    width: 60px;
+    height: 60px;
+    top: 30px;
+    left: 30px;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    border-image: linear-gradient(45deg, #ffffff, #6366f1) 1;
+    animation-duration: 1.5s;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

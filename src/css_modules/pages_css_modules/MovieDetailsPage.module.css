@@ -1,0 +1,101 @@
+.page {
+    padding: 50px 40px 40px 40px;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.headerSection {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.posterBlock {
+    flex: 0 0 430px;
+    min-width: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.poster {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.noPoster {
+    width: 300px;
+    height: 450px;
+    background-color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #999;
+}
+
+.section {
+    margin-bottom: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel::-webkit-scrollbar { height: 8px; }
+.carousel::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.video {
+    flex: 0 0 400px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+    scroll-snap-align: start;
+}
+
+.image {
+    flex: 0 0 300px;
+    border-radius: 8px;
+    scroll-snap-align: start;
+}
+
+.videoWrapper {
+    flex: 0 0 500px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    position: relative;
+    background: black;
+}
+
+.videoWrapper iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* адаптив  */
+@media (max-width: 980px) {
+    .headerSection { flex-wrap: wrap; }
+    .posterBlock { flex: 0 0 100%; min-width: 0; }
+}

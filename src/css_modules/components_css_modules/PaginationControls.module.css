@@ -1,0 +1,43 @@
+.pagination {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.button {
+    min-width: 40px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #0a1a3f; /* глубокий синий */
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.button:hover:not(:disabled) {
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.active {
+    font-weight: 700;
+    background: linear-gradient(90deg, #6366f1, #9333ea, #ec4899);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+}
+
+.button:disabled {
+    background: #3a3a5c;
+    color: #aaa;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
