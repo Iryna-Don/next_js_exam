@@ -3,11 +3,11 @@
 import styles from '@/css_modules/components_css_modules/GenreButton.module.css';
 
 interface GenreButtonProps {
-    id?: number;   // може бути undefined для кнопки "All"
-    name: string;   // назва жанру
-    isActive?: boolean;       // підсвітка активного жанру
-    onClick?: (id?: number) => void; // слухач кліку
-    asLabel?: boolean;        // якщо true — працює як бейдж без onClick
+    id?: number;
+    name: string;
+    isActive?: boolean;
+    onClick?: (id?: number) => void;
+    asLabel?: boolean;
 }
 
 export default function GenreButton({
@@ -17,7 +17,11 @@ export default function GenreButton({
                                         onClick,
                                         asLabel = false,
                                     }: GenreButtonProps) {
-    const className = `${styles.btn} ${isActive ? styles.active : ''}`;
+    const className = `
+    ${styles.btn}
+    ${isActive ? styles.active : ''}
+    ${asLabel ? styles.label : ''}
+  `.trim();
 
     if (asLabel) {
         return <span className={className}>{name}</span>;
