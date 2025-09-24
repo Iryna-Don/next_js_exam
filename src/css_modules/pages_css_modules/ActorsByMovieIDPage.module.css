@@ -7,7 +7,7 @@
 
 .moviesGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 10px;
     justify-items: center;
     align-items: start;
@@ -50,11 +50,11 @@
 .name {
     font-weight: 600;
     color: black;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
 }
 
 .role {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: #777;
 }
 
@@ -73,7 +73,7 @@
 }
 
 .card {
-    width: 250px;
+    width: 200px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -82,7 +82,7 @@
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .card:hover {
