@@ -84,6 +84,8 @@ and generate your personal API key.
 4. If you want to override, create .env.local and add:
 TMDB_API_KEY=your_api_key_here
 TMDB_API_READ_ACCESS_TOKEN=your_token_here
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+TMDB_BASE_URL=https://api.themoviedb.org/3
 
 5. Run the dev server:
 npm run dev
